@@ -1,0 +1,26 @@
+{
+  "name": "dcb-5322-eventai",
+  "version": "1.0.0",
+  "description": "Full-stack web application for event management",
+  "private": true,
+  "scripts": {
+    "install:all": "npm install && cd backend && npm install && cd ../frontend/mainpage && npm install",
+    "dev": "concurrently \"npm run dev:auth\" \"npm run dev:api\" \"npm run dev:frontend\"",
+    "dev:auth": "cd backend && npm run dev",
+    "dev:api": "cd backend && python3 -m uvicorn app.main:app --reload --host 0.0.0.0 --port 8000",
+    "dev:frontend": "cd frontend/mainpage && npm run dev",
+    "dev:backend": "concurrently \"npm run dev:auth\" \"npm run dev:api\"",
+    "build": "cd frontend/mainpage && npm run build",
+    "test": "npm run test:backend",
+    "test:backend": "cd backend && npm test"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  },
+  "dependencies": {
+    "all": "^0.0.0"
+  }
+}
